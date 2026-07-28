@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SupportPulse</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans">
+
+  <!-- ============================================================
+       DAY 1 GOAL: structure only. No data logic, no JS yet.
+       Everything below is hardcoded so we can see the layout
+       before wiring anything up. Day 2 replaces the hardcoded
+       tickets with a real mock data array.
+  ============================================================ -->
+
+  <div class="max-w-6xl mx-auto my-8 bg-white rounded-2xl shadow-sm overflow-hidden">
+
+    <!-- TOP BAR -->
+    <header class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-lg bg-indigo-600"></div>
+        <span class="font-bold text-lg">SupportIntelligence</span>
+      </div>
+      <nav class="flex gap-6 text-sm font-medium text-slate-500">
+        <span class="text-indigo-600">Inbox</span>
+        <span>Escalations</span>
+        <span>Reports</span>
+      </nav>
+      <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs font-bold">
+        AJ
+      </div>
+    </header>
+
+    <!-- ESCALATION BANNER -->
+    <!-- Day 4 target: this becomes conditional, only shown when a
+         cluster actually fires. For now it's hardcoded visible so
+         we can see and style it. -->
+    <div class="flex items-center gap-3 px-6 py-3 bg-red-50 border-b border-red-100">
+      <span class="w-2 h-2 rounded-full bg-red-500"></span>
+      <p class="text-sm text-red-700">
+        <span class="font-semibold">Cluster escalated —</span>
+        3 tickets, access failure, unresolved 34 min, sent to supervisor
+      </p>
+    </div>
+
+    <!-- MAIN BODY: two column layout -->
+    <div class="grid grid-cols-[280px_1fr] min-h-[460px]">
+
+      <!-- LEFT COLUMN: ticket inbox -->
+      <!-- Day 2 target: this list gets generated from a JS array
+           instead of being typed out by hand like this. -->
+      <aside class="border-r border-slate-100 p-4">
+        <div class="flex items-center justify-between mb-3 px-1">
+          <h2 class="text-xs font-bold text-slate-500 uppercase tracking-wide">Inbox</h2>
+          <span class="text-xs text-slate-400">6 tickets</span>
+        </div>
+
+        <div class="space-y-2" id="ticket-list">
+
+          <!-- ticket card, flagged state -->
+          <!-- <div class="flex gap-3 p-3 rounded-xl bg-red-50 border border-red-100">
+            <div class="w-9 h-9 rounded-lg bg-red-500 flex-none"></div>
+            <div>
+              <p class="text-sm font-semibold">Reset link never arrived</p>
+              <p class="text-xs text-red-600 font-medium">Access failure · matched cluster</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3 p-3 rounded-xl bg-red-50 border border-red-100">
+            <div class="w-9 h-9 rounded-lg bg-red-500 flex-none"></div>
+            <div>
+              <p class="text-sm font-semibold">Cannot log in after reset</p>
+              <p class="text-xs text-red-600 font-medium">Access failure · matched cluster</p>
+            </div>
+          </div>
+
+          <!-- ticket card, normal state --
+          <div class="flex gap-3 p-3 rounded-xl hover:bg-slate-50">
+            <div class="w-9 h-9 rounded-lg bg-amber-400 flex-none"></div>
+            <div>
+              <p class="text-sm font-semibold">Charged twice this month</p>
+              <p class="text-xs text-slate-500">Billing dispute · 14m ago</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3 p-3 rounded-xl hover:bg-slate-50">
+            <div class="w-9 h-9 rounded-lg bg-indigo-500 flex-none"></div>
+            <div>
+              <p class="text-sm font-semibold">Where is my order</p>
+              <p class="text-xs text-slate-500">General inquiry · 40m ago</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3 p-3 rounded-xl hover:bg-slate-50">
+            <div class="w-9 h-9 rounded-lg bg-teal-500 flex-none"></div>
+            <div>
+              <p class="text-sm font-semibold">Still no refund, third email</p>
+              <p class="text-xs text-slate-500">Angry escalation · 1h ago</p>
+            </div>
+          </div> -->
+
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: ticket detail + context panel -->
+      <section class="p-6">
+        <div class="mb-4">
+          <h1 class="text-lg font-bold">Reset link never arrived</h1>
+          <p class="text-sm text-slate-500">From Priya M. · access failure · 2 minutes ago</p>
+        </div>
+
+        <div class="bg-slate-50 rounded-xl p-4 text-sm text-slate-600 leading-relaxed mb-5">
+          I requested a password reset twenty minutes ago and never got the email.
+          Checked spam too, nothing there.
+        </div>
+
+        <!-- CUSTOMER CONTEXT CARD -->
+        <!-- Day 7, 8, 10 build the real content of these three
+             rows in this order: history first, reasoning and
+             reply second, then merge and test together. -->
+        <div class="border border-slate-100 rounded-xl divide-y divide-slate-100">
+
+          <div class="p-4">
+            <p class="text-xs font-bold mb-1 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> History
+            </p>
+            <p class="text-sm text-slate-500">Second contact this week, no prior issues before now.</p>
+          </div>
+
+          <div class="p-4">
+            <p class="text-xs font-bold mb-1 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Likely cause
+            </p>
+            <p class="text-sm text-slate-500">Matches the active cluster, reset emails are not delivering.</p>
+          </div>
+
+          <div class="p-4">
+            <p class="text-xs font-bold mb-1 flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span> Draft reply
+            </p>
+            <textarea class="w-full text-sm text-slate-600 border border-slate-200 rounded-lg p-3 resize-none" rows="3">Sorry for the trouble, this looks like a delivery issue on our end. Sending you a manual reset link now.</textarea>
+            <div class="flex gap-2 mt-2">
+              <button class="text-sm font-medium px-3 py-1.5 rounded-lg border border-slate-200">Edit</button>
+              <button class="text-sm font-medium px-3 py-1.5 rounded-lg bg-indigo-600 text-white">Send reply</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <script>
+                const tickets = [
+                { title: "Reset link never arrived", category: "Access failure", flagged: true, color: "bg-red-500", minutesAgo: 2 },
+                { title: "Cannot log in after reset", category: "Access failure", flagged: true, color: "bg-red-500", minutesAgo: 5 },
+                { title: "password entry not responding", category: "Access failure", flagged: true, color: "bg-amber-400", minutesAgo: 14 },
+                { title: "Where is my order", category: "General inquiry", flagged: true, color: "bg-indigo-500", minutesAgo: 17 },
+                { title: " I have not seen my parcel", category: "General inquiry", flagged: true, color: "bg-indigo-500", minutesAgo: 20 },
+                { title: "Still no refund, third email", category: "Angry escalation", flagged: false, color: "bg-teal-500", minutesAgo: 60 },
+                { title: "App keeps crashing at checkout", category: "Service failure", flagged: false, color: "bg-violet-500", minutesAgo: 25 }
+              ];
+        function ticketCard(ticket) {
+      return `
+        <div class="flex gap-3 p-3 rounded-xl ${ticket.flagged ? "bg-red-50 border border-red-100" : "hover:bg-slate-50"}">
+          <div class="w-9 h-9 rounded-lg ${ticket.color} flex-none"></div>
+          <div>
+            <p class="text-sm font-semibold">${ticket.title}</p>
+            <p class="text-xs ${ticket.flagged ? "text-red-600 font-medium" : "text-slate-500"}">${ticket.category}</p>
+          </div>
+        </div>
+      `;
+    }
+document.getElementById("ticket-list").innerHTML = tickets.map(ticketCard).join("");
+          // Step 3: the cluster repeative queries
+
+          function findCluster(category, withinMinutes) {
+  return tickets.filter(t => t.category === category && t.minutesAgo <= withinMinutes);
+}
+console.log(findCluster("Access failure" , 21, 4));
+
+function checkCluster(category, withinMinutes, threshold) {
+  const matches = tickets.filter(t => t.category === category && t.minutesAgo <= withinMinutes);
+  return {
+    isCluster: matches.length >= threshold,
+    matches: matches
+  };
+}
+console.log(checkCluster("Access failure", 15, 3));
+
+console.log(checkCluster("General inquiry", 20, 2));
+
+const allCategories = tickets.map(t => t.category);
+console.log(allCategories);
+
+const uniqueCategories = [...new Set(allCategories)];
+console.log(uniqueCategories);
+
+const activeClusters = uniqueCategories
+  .map(category => checkCluster(category, 15, 3))
+  .map(category => checkCluster(category, 20, 2))
+  .filter(result => result.isCluster);
+  console.log(activeClusters);
+
+  // checking timeframe for each ticket
+  const clusterTimes = activeClusters.map(cluster => cluster.matches.map(t => t.minutesAgo));
+console.log(clusterTimes);
+
+const clusterOldestTicket = activeClusters.map(cluster => Math.max(...cluster.matches.map(t => t.minutesAgo)));
+console.log(clusterOldestTicket);
+  </script>
+</body>
+</html>
